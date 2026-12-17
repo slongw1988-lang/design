@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2400" viewBox="0 0 1200 750" font-family="Inter, Arial, sans-serif" fill="#131316">
+<metadata>ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</metadata>
+<rect x="0" y="0" width="1200" height="750" rx="0" fill="#fff" stroke="none"/>
+<g transform="translate(62 65) scale(1.5)"><g stroke="#24a778" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</g></g><text x="110" y="93" font-weight="700" font-size="26" fill="#121318" >Kokonut UI</text><text x="596" y="91" font-weight="500" font-size="20" fill="#646671" >Components      Templates      Docs</text><g transform="translate(1096 67) scale(1.1666666666666667)"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="#121318"/></g><rect x="60" y="127" width="1080" height="1" rx="0" fill="#dedee3" stroke="none"/><text x="62" y="246" font-weight="700" font-size="82" fill="#121318" letter-spacing="-3">AI components</text><text x="62" y="331" font-weight="700" font-size="82" fill="#121318" letter-spacing="-3">that feel right.</text><text x="771" y="241" font-weight="500" font-size="25" fill="#51515a" >Build beautiful interfaces.</text><text x="771" y="278" font-weight="500" font-size="25" fill="#51515a" >Ready for React and AI.</text><g transform="translate(60 398) "><rect x="0" y="0" width="349" height="265" rx="18" fill="#fbfbfc" stroke="#e6e6e8"/><rect x="22" y="21" width="305" height="176" rx="14" fill="#fff" stroke="#e8e8ec"/><g transform="translate(150 61) scale(2.0833333333333335)"><g stroke="#38ab9c" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</g></g><rect x="40" y="134" width="267" height="41" rx="18" fill="#f1f3f7" stroke="none"/><text x="58" y="160" font-weight="500" font-size="16" fill="#797a84" >Ask anything…</text><g transform="translate(270 142) scale(1)"><g stroke="#111" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="10" />
+  <path d="m16 12-4-4-4 4" />
+  <path d="M12 16V8" />
+</g></g><text x="26" y="236" font-weight="600" font-size="20" fill="#121318" >AI Chat Input</text></g>
+<g transform="translate(425 398) "><rect x="0" y="0" width="349" height="265" rx="18" fill="#fbfbfc" stroke="#e6e6e8"/><rect x="22" y="21" width="305" height="176" rx="14" fill="#fff" stroke="#e8e8ec"/><circle cx="54" cy="62" r="12" fill="#8a79ff"/><text x="79" y="68" font-weight="500" font-size="17" fill="#131316" >Designer</text><g transform="translate(275 53) scale(0.75)"><g stroke="#25a589" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M20 6 9 17l-5-5" />
+</g></g>
+<circle cx="54" cy="107" r="12" fill="#ecaf74"/><text x="79" y="113" font-weight="500" font-size="17" fill="#131316" >Developer</text><g transform="translate(275 98) scale(0.75)"><g stroke="#25a589" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M20 6 9 17l-5-5" />
+</g></g>
+<circle cx="54" cy="152" r="12" fill="#50b788"/><text x="79" y="158" font-weight="500" font-size="17" fill="#131316" >Writer</text><g transform="translate(275 143) scale(0.75)"><g stroke="#25a589" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M20 6 9 17l-5-5" />
+</g></g><text x="26" y="236" font-weight="600" font-size="20" fill="#121318" >Team Selector</text></g>
+<g transform="translate(790 398) "><rect x="0" y="0" width="349" height="265" rx="18" fill="#fbfbfc" stroke="#e6e6e8"/><rect x="22" y="21" width="305" height="176" rx="14" fill="#fff" stroke="#e8e8ec"/><path d="M43 143Q67 98 108 119T178 78T244 96T310 44" stroke="#337aff" stroke-width="5" fill="none"/><circle cx="244" cy="96" r="8" fill="#1677f7"/><text x="26" y="236" font-weight="600" font-size="20" fill="#121318" >Activity Chart</text></g>
+</svg>

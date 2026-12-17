@@ -13,7 +13,7 @@ test("从项目栈打开 Map3D，调整参数和播放头后返回", async ({ pa
   await page.getByLabel("时间线帧").fill("123");
   await expect(page.locator(".astra-frame")).toContainText("123 / 180");
   await expect(page.locator(".astra-cli")).toContainText("Tokyo at night");
-  const map = page.locator(".astra-map i").first();
+  const map = page.getByAltText("Map3D 预览");
   const original = await map.getAttribute("style");
   for (const [name, value] of [["Height", "1"], ["Fog", "0.55"], ["Glow", "0.8"]]) {
     await page.getByLabel(name, { exact: true }).fill(value);
@@ -25,6 +25,39 @@ test("从项目栈打开 Map3D，调整参数和播放头后返回", async ({ pa
   await page.keyboard.press("Escape");
   await expect(page.getByLabel("展开 Map3D")).toBeVisible();
   await expect(page.getByRole("link", { name: /Open/ })).toHaveAttribute("href", "https://github.com/cartesiancs/map3d");
+});
+
+/** 解码全部入口与详情图，防止缩略图放大、素材缺失或地图原图被提前下载。 */
+test("卡片、总览和大图均使用独立高清素材", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const cards = page.locator(".astra-card img");
+  await expect(cards).toHaveCount(20);
+  const covers = await cards.evaluateAll((images) => images.map((img) => img.getAttribute("src")));
+  expect(new Set(covers).size).toBe(20);
+  await page.getByLabel("切换卡片栈和总览").click();
+  const tiles = page.locator(".astra-tiles img");
+  await expect(tiles).toHaveCount(20);
+  const decoded = await tiles.evaluateAll(async (images: HTMLImageElement[]) => {
+    await Promise.all(images.map((img) => img.decode()));
+    return images.map((img) => ({ src: img.getAttribute("src"), width: img.naturalWidth }));
+  });
+  expect(decoded.map((image) => image.src)).toEqual(covers);
+  expect(decoded.every((image) => image.width >= 1600)).toBe(true);
+  expect(await page.evaluate(() => performance.getEntriesByType("resource")
+    .some(({ name }) => /\/(map3d|maptoposter)\.webp$/.test(name)))).toBe(false);
+
+  for (const [index, cover] of covers.entries()) {
+    await page.locator(".astra-tiles button").nth(index).click();
+    const image = page.locator(".astra-screen img");
+    const source = cover!.replace("-cover.webp", ".webp");
+    await expect(image).toHaveAttribute("src", source);
+    await expect(page.getByRole("link", { name: /高清原图/ })).toHaveAttribute("href", source);
+    await image.evaluate((img: HTMLImageElement) => img.decode());
+    expect(await image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThanOrEqual(3000);
+    await page.keyboard.press("Escape");
+  }
 });
 
 /** 验证中文别名、无匹配、快捷键和设计工坊的双向入口。 */
@@ -61,6 +94,7 @@ test("手机滑动、总览滚动和减少动效", async ({ page }) => {
   await page.getByLabel("切换卡片栈和总览").click();
   await page.getByRole("button", { name: /StyleSeed/ }).click();
   await expect(page.getByLabel("播放预览")).toBeInViewport();
+  await expect(page.getByRole("link", { name: /高清原图/ })).toBeInViewport({ ratio: 1 });
   await expect(page.locator(".astra-frame")).toContainText("180 / 180");
   await page.getByLabel("关闭预览").click();
   await expect(page.getByRole("button", { name: /StyleSeed/ })).toBeInViewport();

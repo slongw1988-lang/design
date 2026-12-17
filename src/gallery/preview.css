@@ -10,8 +10,18 @@
 }
 .astra-skill span, .astra-params p span { color: var(--blue); }
 .astra-skill b { font-size: 8px; }
-.astra-skill button {
+.astra-original {
+  flex: none;
   margin-left: auto;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: white;
+  box-shadow: var(--shadow);
+  font: 500 12px/1.2 "Inter Variable", sans-serif;
+  text-transform: none;
+  letter-spacing: -.02em;
+}
+.astra-skill button {
   border-radius: 50%;
   background: white;
   width: 27px;
@@ -58,29 +68,28 @@
   background: linear-gradient(#11111577,transparent);
 }
 .astra-screen > .astra-mono small { font: inherit; }
-.astra-screen > .astra-cover, .astra-map { position: absolute; inset: 0; }
-.astra-screen i { transition: transform .14s linear, filter .14s linear, opacity .14s linear; }
-.astra-map > span {
-  position: absolute;
-  inset: 14% 0;
-  overflow: hidden;
-  background: white;
-}
-.astra-map i {
+.astra-screen img {
   position: absolute;
   inset: 0;
-  background: center / cover url(/previews/manhattan.webp);
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: white;
+  transition: transform .14s linear, filter .14s linear, opacity .14s linear;
 }
-.astra-map i + i { background-image: url(/previews/midtown.webp); }
-.astra-map small {
+.astra-screen img:is([data-id="22"], [data-id="26"], [data-id="30"], [data-id="33"], [data-id="35"], [data-id="36"], [data-id="39"], [data-id="40"]) { background: #101011; }
+.astra-screen img[data-id="29"] { background: #252827; }
+.astra-screen img:is([data-id="24"], [data-id="25"], [data-id="28"], [data-id="37"]) { object-fit: cover; }
+.astra-screen img[data-id="38"] { background: #ecf5ff; }
+.astra-map-credit {
   position: absolute;
-  top: 6%;
-  left: -3px;
-  text-align: left;
-  font: 6px/1.6 sans-serif;
-  color: #555;
+  bottom: 0;
+  right: 0;
+  padding: 3px 6px;
+  font: 9px/1.4 sans-serif;
+  color: #32526a;
+  background: #ffffffde;
 }
-.astra-map small:last-child { inset: auto 0 14% auto; font-size: 5px; color: #4774a4; background: #ffffffa1; }
 .astra-play {
   position: absolute;
   inset: 50% auto auto 50%;
@@ -170,7 +179,7 @@
 
 @media (max-width: 679px) {
   .astra .astra-skill { font-size: 11px; gap: 7px; padding-inline: 2px; }
-  .astra-skill a { display: none; }
+  .astra-skill a:not(.astra-original), .astra-screen > .astra-mono { display: none; }
   .astra-skill span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .astra-editor { display: flex; flex-direction: column; height: auto; gap: 15px; }
   .astra-movie { height: clamp(300px,78vw,385px); flex: none; }

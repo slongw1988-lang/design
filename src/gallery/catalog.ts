@@ -43,9 +43,12 @@ export const catalog = [
 
 export type Project = (typeof catalog)[number];
 
-/** 同一套 5×4 图集有两种裁切比例；这里只寻址项目封面，文字与按钮均由 DOM 渲染。 */
-export function artwork(index: number) {
-  return `${(index % 5) * 25}% ${Math.floor(index / 5) * 100 / 3}%`;
+/** 矢量稿可复用；地图入口只加载封面，打开预览时再请求高分辨率街道图。 */
+export function artwork(project: Project, view: "cover" | "detail" = "cover") {
+  const slug = project.slug.toLowerCase();
+  const map = slug === "map3d" || slug === "maptoposter";
+  const suffix = map ? (view === "detail" ? ".webp" : "-cover.webp") : ".svg";
+  return `/previews/${slug}${suffix}`;
 }
 
 /** 匹配名称、简介、分类、中文别名、项目序号和仓库路径。 */

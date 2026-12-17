@@ -193,12 +193,19 @@ button.astra-mark:hover::after, button.astra-mark:focus-visible::after {
   box-shadow: inset 0 0 0 1px #16122912;
   pointer-events: none;
 }
-.astra-cover i {
+.astra-cover img {
   position: absolute;
-  inset: -1px;
-  background: url(/previews/tall.webp) 0 0 / 500% 400%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
   transition: transform .42s;
 }
+/* 窄卡优先保留画面主体，标题类稿件展示完整文字。 */
+.astra-cover img:is([data-id="21"], [data-id="26"], [data-id="30"], [data-id="38"], [data-id="39"]) { object-position: left; }
+.astra-cover img[data-id="35"] { object-position: right; }
+.astra-cover img:is([data-id="23"], [data-id="27"], [data-id="32"], [data-id="34"]) { object-fit: contain; }
 .astra-card .astra-cover { width: 100%; height: 231px; }
 .astra-card .astra-cover small {
   position: absolute;
@@ -222,9 +229,9 @@ button.astra-mark:hover::after, button.astra-mark:focus-visible::after {
   border: 1px solid #e2e1e4;
   border-radius: 4px;
 }
-.astra-card:hover i, .astra-tiles button:hover i { transform: scale(1.08); }
-.astra-card[data-active="true"] i:not([data-id="27"]) { animation: astra-zoom 6s ease-in-out infinite alternate; }
-.astra-cover i[data-id="27"] { animation: astra-write 3.8s infinite; }
+.astra-card:hover img, .astra-tiles button:hover img { transform: scale(1.08); }
+.astra-card[data-active="true"] img:not([data-id="27"]) { animation: astra-zoom 6s ease-in-out infinite alternate; }
+.astra-cover img[data-id="27"] { animation: astra-write 3.8s infinite; }
 .astra-info {
   position: absolute;
   z-index: 21;
@@ -286,7 +293,6 @@ button.astra-mark:hover::after, button.astra-mark:focus-visible::after {
 .astra-tiles p { margin: auto; grid-column: 1 / -1; }
 .astra-tiles p button { color: var(--blue); }
 .astra-tiles .astra-cover { width: 100%; flex: 1; border-radius: 6px; }
-.astra-tiles i, .astra-preview .astra-cover i { background-image: url(/previews/wide.webp); }
 .astra-tiles strong {
   display: block;
   font-size: 11.3px;
@@ -330,17 +336,6 @@ button.astra-mark:hover::after, button.astra-mark:focus-visible::after {
   .astra-tiles small { font-size: 10px; }
   .astra-tiles { column-gap: 10px; }
 }
-
-/* 图集的每个分区按原始像素比例居中裁切，避免把文字和图形横向撑宽。 */
-.astra-cover { container-type: size; }
-.astra-cover i {
-  --ratio: calc(240 / 200);
-  inset: -100%;
-  margin: auto;
-  width: calc(max(100cqw, 100cqh * var(--ratio)) + 1px);
-  height: calc(max(100cqh, 100cqw / var(--ratio)) + 1px);
-}
-.astra-card .astra-cover i { --ratio: calc(376 / 456); }
 
 /* 在归一化的 900px 画板高度下，按实际可用宽度为横屏分栏。 */
 .astra[data-wide="true"] {
@@ -417,8 +412,6 @@ button.astra-mark:hover::after, button.astra-mark:focus-visible::after {
   .astra-movie { grid-row: 2 / 4; margin-bottom: 14px; padding: 10px 10px 14px; }
   .astra-movie .astra-frame { font-size: 11px; }
   .astra-movie .astra-timeline, .astra-movie .astra-timeline span { font-size: 10px; }
-  .astra-map > span { inset: 10% 0; }
-  .astra-map small:last-child { bottom: 10%; }
   .astra-params { padding: 0 6px; }
   .astra-params p { font-size: 16px; margin-top: 10px; }
   .astra-params .astra-url { padding-bottom: 4px; font-size: 12px; }

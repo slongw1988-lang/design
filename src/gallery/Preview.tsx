@@ -85,9 +85,10 @@ function Terminal({ item, frame, map }: { item: Project; frame: number; map: boo
   );
 }
 
-/** 通过本地贴图、镜头变换和滤色模拟参考片的城市取景，三条滑杆均可即时接管。 */
+/** 地图持续推近；文字类样张在末帧恢复全景，避免放大后裁掉边缘内容。 */
 export function Preview({ item, close, tour }: PreviewProps) {
   const map = item.slug === "map3d";
+  const source = artwork(item, "detail");
   const { frame, playing, seek, toggle } = useTimeline();
   const [values, setValues] = useState([0.3, 0, 0]);
   useEffect(() => {
@@ -96,12 +97,14 @@ export function Preview({ item, close, tour }: PreviewProps) {
 
   const [height, fog, glow] = values;
   const push = progress(frame, 126, 151);
-  const zoom = 1 + height * 0.1 + push * 0.64;
+  const zoom = map
+    ? 1 + height * 0.1 + push * 0.54
+    : 1 + (height - 0.3) * 0.16 + push * (1 - progress(frame, 151, 180)) * 0.14;
   const camera = {
-    transform: `scale(${zoom}) translate(${height * 3 * Math.sin(frame / 43)}%, ${push * 4}%)`,
-    filter: `saturate(${1 + glow * 0.35}) brightness(${1 + glow * 0.06})`,
+    transform: map ? `scale(${zoom}) translate(${height * 3 * Math.sin(frame / 43)}%, ${push * 4}%)` : `scale(${zoom})`,
+    filter: glow ? `saturate(${1 + glow * 0.35}) brightness(${1 + glow * 0.06})` : "none",
+    opacity: 1 - fog * 0.25,
   };
-  const atmosphere = 1 - fog * 0.25;
   const numbers = ["2", "20", `★ ${Math.round(86 * (1 - (1 - progress(frame, 50, 91)) ** 3)) || "0"}${frame > 50 ? "K" : ""}`, "40"];
 
   return (
@@ -109,27 +112,16 @@ export function Preview({ item, close, tour }: PreviewProps) {
       <div className="astra-skill astra-mono">
         SKILL {item.id} / <span>{item.name}</span>
         <a href={item.url} target="_blank" rel="noreferrer"><b>{item.path}</b></a>
+        <a className="astra-original" href={source} target="_blank" rel="noreferrer"
+          aria-label={`在新标签页查看 ${item.name} 高清原图`}>Full size ↗</a>
         <button aria-label="关闭预览" onClick={close}>×</button>
       </div>
       <div className="astra-editor">
         <div className="astra-movie">
           <button className="astra-screen" onClick={toggle} aria-label={playing ? "暂停预览" : "播放预览"}>
-            {map ? (
-              <span className="astra-map">
-                <small>3d map<br />Create 3D maps based on maps and export them in 3D format</small>
-                <span style={{ opacity: atmosphere }}>
-                  <i style={camera} />
-                  <i style={{
-                    ...camera,
-                    transform: `scale(${0.82 + 0.2 * push + 0.06 * height})`,
-                    opacity: progress(push, 0.77, 1),
-                  }} />
-                </span>
-                <small>Leaflet | © OpenStreetMap</small>
-              </span>
-            ) : (
-              <span className="astra-cover"><i style={{ ...camera, opacity: atmosphere, backgroundPosition: artwork(item.index) }} /></span>
-            )}
+            <img src={source} alt={`${item.name} 预览`} fetchPriority="high"
+              data-id={item.id} style={camera} draggable={false} />
+            {(map || item.slug === "maptoposter") && <small className="astra-map-credit">U.S. Census Bureau · TIGER/Line 2025</small>}
             <span className="astra-mono">REPO PREVIEW<small>{map ? "3D CITY FROM A PROMPT" : item.name}</small></span>
             <span className="astra-play">{playing ? "Ⅱ" : "▶"}</span>
           </button>

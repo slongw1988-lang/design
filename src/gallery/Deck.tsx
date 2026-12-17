@@ -68,7 +68,8 @@ export function Deck({ item, wide, select, open }: DeckProps) {
               }}
             >
               <span className="astra-cover">
-                <i data-id={project.id} style={{ backgroundPosition: artwork(project.index) }} />
+                <img src={artwork(project)} alt="" draggable={false} data-id={project.id}
+                  loading={hidden ? "lazy" : "eager"} fetchPriority={offset ? "auto" : "high"} />
                 <small>▶ @{project.owner}</small>
               </span>
               <strong>{project.name}</strong>

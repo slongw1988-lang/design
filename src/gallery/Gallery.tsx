@@ -57,8 +57,13 @@ export function Gallery() {
   useEffect(() => {
     document.title = "Astra 6.3 design studio · 设计工坊";
     document.documentElement.lang = "en";
-    const resize = () => setLayout(boardLayout());
+    /** 图片首次加载期间也可能切换横竖屏，订阅后补读一次并跳过相同布局。 */
+    function resize() {
+      const next = boardLayout();
+      setLayout((current) => current.zoom === next.zoom && current.wide === next.wide ? current : next);
+    }
     window.addEventListener("resize", resize);
+    resize();
     return () => {
       document.documentElement.lang = "zh-CN";
       window.removeEventListener("resize", resize);
@@ -193,7 +198,7 @@ export function Gallery() {
                       <div className="astra-tiles">
                         {results.map((project, i) => (
                           <button key={project.id} onClick={() => open(project)} style={{ animationDelay: `${query ? 0 : i * 24}ms` }}>
-                            <span className="astra-cover"><i data-id={project.id} style={{ backgroundPosition: artwork(project.index) }} /></span>
+                            <span className="astra-cover"><img src={artwork(project)} alt="" data-id={project.id} loading="lazy" /></span>
                             <strong>{project.name}</strong>
                             <small>{project.id} · {project.category}<span>★ {project.stars}</span></small>
                           </button>

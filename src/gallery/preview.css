@@ -1,0 +1,194 @@
+.astra-skill {
+  display: flex;
+  height: 46px;
+  gap: 9px;
+  align-items: center;
+  text-transform: uppercase;
+  padding: 4px 5px 0;
+  font-size: 13px;
+  letter-spacing: .1em;
+}
+.astra-skill span, .astra-params p span { color: var(--blue); }
+.astra-skill b { font-size: 8px; }
+.astra-skill button {
+  margin-left: auto;
+  border-radius: 50%;
+  background: white;
+  width: 27px;
+  height: 27px;
+  flex: none;
+  font: 300 23px/1 "Inter Variable", sans-serif;
+  box-shadow: 0 4px 9px #21163813;
+}
+.astra-skill button:hover { color: var(--blue); }
+.astra-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 2.18fr) minmax(0, 1fr);
+  gap: 20px;
+  height: 419px;
+}
+.astra-movie {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 6px 6px 10px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: var(--shadow);
+  font: 8.5px/1.25 var(--mono);
+  letter-spacing: 0;
+}
+.astra-screen {
+  flex: 1;
+  position: relative;
+  border-radius: 13px;
+  background: #f7f8fb;
+  overflow: hidden;
+}
+.astra-screen > .astra-mono {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 11px 13px 22px;
+  color: white;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  background: linear-gradient(#11111577,transparent);
+}
+.astra-screen > .astra-mono small { font: inherit; }
+.astra-screen > .astra-cover, .astra-map { position: absolute; inset: 0; }
+.astra-screen i { transition: transform .14s linear, filter .14s linear, opacity .14s linear; }
+.astra-map > span {
+  position: absolute;
+  inset: 14% 0;
+  overflow: hidden;
+  background: white;
+}
+.astra-map i {
+  position: absolute;
+  inset: 0;
+  background: center / cover url(/previews/manhattan.webp);
+}
+.astra-map i + i { background-image: url(/previews/midtown.webp); }
+.astra-map small {
+  position: absolute;
+  top: 6%;
+  left: -3px;
+  text-align: left;
+  font: 6px/1.6 sans-serif;
+  color: #555;
+}
+.astra-map small:last-child { inset: auto 0 14% auto; font-size: 5px; color: #4774a4; background: #ffffffa1; }
+.astra-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%,-50%);
+  display: grid;
+  place-content: center;
+  width: 32px;
+  aspect-ratio: 1;
+  background: #0008;
+  color: white;
+  border-radius: 100px;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.astra-screen:is(:hover,:focus-visible) .astra-play { opacity: 1; }
+.astra-frame { display: flex; justify-content: space-between; margin: 10px 4px 7px; letter-spacing: .1em; }
+.astra-frame span { color: #888; }
+.astra-timeline {
+  display: grid;
+  gap: 6px;
+  padding: 0 2px 0 4px;
+  position: relative;
+}
+.astra-timeline > div:not(.astra-scrub) { display: grid; grid-template-columns: 12% 1fr 1fr 1.34fr; align-items: center; gap: 3px; }
+.astra-timeline span { font-size: 8px; color: white; padding: 2px 5px; background: #282f50; border-radius: 2px; }
+.astra-timeline > div:nth-child(2) { grid-template-columns: 21% 31% 31%; }
+.astra-timeline > div:nth-child(2) span { background: var(--blue); }
+.astra-timeline > div:nth-child(3) { grid-template-columns: 30% 37% 25%; gap: 0; }
+.astra-timeline > div:nth-child(3) span { background: #1c1b21; }
+.astra-timeline > div:nth-child(3) span:last-child { transform: translateX(16%); }
+.astra-timeline > div:nth-child(4) { grid-template-columns: 12% 1fr; }
+.astra-timeline > div:nth-child(4) span { color: var(--ink); background: #ecebf0; }
+.astra-scrub { position: absolute; inset: -3px 2px -3px 13%; }
+.astra-scrub i { position: absolute; width: 1.5px; height: 100%; background: var(--blue); }
+.astra-scrub i::before { content: ""; position: absolute; top: -3px; left: -2.5px; width: 7px; height: 7px; background: var(--blue); border-radius: 50%; }
+.astra-scrub input { width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
+.astra-scrub:focus-within { outline: 1px dotted var(--blue); }
+
+/* 参数面板 */
+.astra-params { padding: 2px 10px 0 0; display: flex; flex-direction: column; }
+.astra-params h2 { font-size: 39px; font-weight: 615; line-height: 1.15; letter-spacing: -.075em; }
+.astra-params h2 span { color: var(--grey); }
+.astra-params p { margin: 17px 0 auto; font-size: 13px; color: #55545c; line-height: 1.45; }
+.astra-controls label { display: block; text-transform: uppercase; font: 10px/1.5 var(--mono); letter-spacing: .1em; }
+.astra-controls label span { float: right; color: #73717c; }
+.astra-controls input {
+  display: block;
+  width: 100%;
+  height: 18px;
+  margin: 1px 0 5px;
+  border-block: 8px solid transparent;
+  background-clip: padding-box !important;
+  appearance: none;
+  cursor: ew-resize;
+}
+.astra-controls input::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border-radius: 100%; background: white; box-shadow: 0 1px 5px #20203940; }
+.astra-controls input::-moz-range-thumb { border: none; width: 16px; height: 16px; border-radius: 100%; background: white; box-shadow: 0 1px 5px #20203940; }
+.astra-params .astra-url { margin: 3px 0 0; border-color: #d7d6dd; padding-bottom: 18px; }
+
+/* 打字和状态 */
+.astra-cli {
+  margin: 14px 0 13px;
+  padding: 15px 20px;
+  background: var(--ink);
+  color: white;
+  font: 12px/1.45 var(--mono);
+  letter-spacing: 0;
+  border-radius: 19px;
+  min-height: 174px;
+}
+.astra-cli > div { display: flex; gap: 7px; align-items: center; font-size: 10px; font-weight: 550; letter-spacing: .12em; }
+.astra-cli .astra-mark { width: 16px; }
+.astra .astra-cli b { background: var(--blue); }
+.astra-cli small { margin-left: auto; color: #96949e; font-size: 9px; font-weight: 400; }
+.astra-cli p { margin: 9px 0 10px; font-size: 17px; line-height: 1.35; padding-left: 20px; min-height: 2.7em; }
+.astra-cli p em { color: var(--blue); display: inline-block; width: 20px; margin-left: -20px; font-style: normal; }
+.astra-cli p span { color: #91b1ff; }
+.astra-cli p::after { content: ""; display: inline-block; width: .5em; height: 1em; background: white; vertical-align: -.16em; animation: astra-blink 1s steps(1) infinite; }
+.astra-cli li { display: flex; align-items: center; margin-left: 2px; color: #e6e5eb; gap: 10px; }
+.astra-cli li i { display: grid; place-items: center; width: 13px; height: 13px; background: #34c877; border-radius: 50%; color: var(--ink); font: bold 11px/1 sans-serif; }
+.astra-cli li i:empty { background: none; border: 1px solid #666; }
+.astra-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 16px; }
+.astra-stats div { background: white; box-shadow: var(--shadow); border-radius: 12px; padding: 10px 12px; height: 64px; }
+.astra-stats dt { font: 8px var(--mono); color: #777; letter-spacing: .17em; text-transform: uppercase; }
+.astra-stats dd { font-size: 18px; font-weight: 590; margin-top: 4px; }
+@keyframes astra-blink { 50% { opacity: 0; } }
+
+@media (max-width: 679px) {
+  .astra .astra-skill { font-size: 11px; gap: 7px; padding-inline: 2px; }
+  .astra-skill a { display: none; }
+  .astra-skill span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .astra-editor { display: flex; flex-direction: column; height: auto; gap: 15px; }
+  .astra-movie { height: clamp(300px,78vw,385px); flex: none; }
+  .astra-timeline span { padding-inline: 2px; font-size: 7px; }
+  .astra-params { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; padding: 0 4px; }
+  .astra-params h2 { font-size: 25px; }
+  .astra-params p { margin: 0; font-size: 12px; }
+  .astra-controls { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  .astra-params .astra-url { grid-column: 1 / 3; padding: 4px 0 0; }
+  .astra-params .astra-url strong { display: inline; }
+  .astra-cli { padding: 14px; font-size: 10px; min-height: 167px; }
+  .astra-cli p { font-size: 13px; min-height: 4.05em; }
+  .astra-cli > div { font-size: 9px; gap: 5px; }
+  .astra-cli small { font-size: 7px; }
+  .astra-stats { gap: 5px; margin-bottom: 12px; }
+  .astra-stats div { height: 52px; padding: 8px; }
+  .astra-stats dd { font-size: 15px; }
+}
+@media (max-width: 365px) {
+  .astra-cli small { display: none; }
+}

@@ -1,4 +1,17 @@
-# 设计工坊
+# Astra 6.3 design studio · 设计工坊
+
+默认入口复现 [@0xclayo 第二辑视频](https://x.com/0xclayo/status/2132607885041426920) 中的第 21–40 号项目。卡片、搜索、时间线、终端和总览均为前端组件，没有嵌入原视频。原中文工坊保留在 [#/studio](http://localhost:5173/#/studio)，可从左上角「DESIGN STUDIO」或总览下方黑色流程条进入，原有各分区链接仍有效。
+
+## 体验第二辑
+
+- 点标题旁的星芒或下方「BROWSE · INSTALL · PROMPT · SHIP」，按原片顺序演示翻卡、地图调参和总览。页面空白处按空格也可播放；点击、滚动或按键可接管。
+- 在卡片上滚轮、左右拖动、点侧卡，或按 `←` `→` 选项目。底部分类跳到对应区段，重复点击可轮换；「The stack」和「Everything」切换卡片栈与总览。右侧「Open ↗」指向项目仓库。
+- `⌘K`（Windows/Linux：`Ctrl+K`）搜索项目名、分类、仓库、编号或中文关键词。回车打开首个匹配项，`Esc` 关闭预览或清除搜索。
+- 打开第 25 张 Map3D：点击预览暂停或继续，拖动分轨时间线定位，调节 Height、Fog、Glow 观察取景、雾感和色彩变化。窄屏下详情移到卡片下方，分类栏可横向滑动，主区可单独滚动。系统减少动效模式默认显示静帧。
+
+**实现边界**：这是本地产品演示。参考片的命令示例是东京，画面实际为纽约曼哈顿。预览使用两级地图图像做推镜与滤色，终端勾选和星数按分镜显示，不连接 Codex、不运行上游仓库、不生成真实三维城市或导出 MP4。其他 19 项用各自封面提供同类镜头预览。后续可用各仓库授权的原生交互样例替换封面，并按项目懒加载。
+
+## 第一辑 · 原设计工坊
 
 从一个提示出发，在同一张画布上走完版式、字体、色彩、图案、图标、动效、三维、截图和代码导出。界面是简体中文。生成在本地完成，不需要模型密钥。
 
@@ -22,9 +35,11 @@ npm run preview
 
 `build` 会先做类型检查，再打包到 `dist/`。
 
-字体和 Fluent 贴纸从 CDN 加载。断网时界面仍可用，拉丁字体和贴纸会退回系统字体和色块。
+第二辑使用本地打包字体及 WebP 图集。原工坊的字体和 Fluent 贴纸从 CDN 加载，断网时退回系统字体和色块。
 
-## 怎么用
+运行浏览器回归：`npx playwright install chromium` 后执行 `npm test`；已安装 Chrome 的 Mac 可直接执行 `CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm test`。覆盖翻卡、时间线、参数调节、搜索、工坊切换、手机布局及减少动效。
+
+## 使用原设计工坊
 
 1. 在顶部写下设计提示，或点一条示例。按「生成方案」（Mac 上也可以 `⌘Enter`）。
 2. 画布会换成一套稳定的方案：同一句话每次结果相同。
@@ -77,6 +92,8 @@ npm run preview
 ## 许可证
 
 本仓库原创代码见 [LICENSE](LICENSE)（MIT）。
+
+第二辑的 Inter 和 Geist Mono 通过 Fontsource 分发（SIL OFL 1.1）。`public/previews/` 中的项目封面和地图以[参考视频](https://x.com/0xclayo/status/2132607885041426920)内的局部静态素材整理，地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。第三方图像、品牌和项目不包含在本仓库的 MIT 授权内，公开发布前须核实使用权。
 
 字体：Mona Sans、Maple Mono 为 SIL OFL 1.1。Departure Mono 的 GitHub 仓库标记 MIT，Fontsource 发行注明 Helena Zhang。字体文件不在这个仓库里。
 

@@ -1,0 +1,404 @@
+.astra-page {
+  --blue: #306aff;
+  --ink: #0d0c11;
+  --grey: #9e9da6;
+  --mono: "Geist Mono Variable", monospace;
+  --shadow: 0 6px 18px #2421350d;
+  min-height: 100dvh;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 36% 46% at 97% 17%, #dedfec, transparent),
+    radial-gradient(ellipse 31% 36% at 0 83%, #e2e2ec, transparent),
+    radial-gradient(ellipse 37% 40% at 2% 12%, #edecf1, transparent),
+    linear-gradient(115deg, #e5e4e9, #e9e8ed 54%, #e4e2ea);
+  color: var(--ink);
+  font: 400 14px/1.35 "Inter Variable", sans-serif;
+  letter-spacing: -.035em;
+}
+
+.astra {
+  display: flex;
+  flex-direction: column;
+  max-width: 1240px;
+  min-height: 900px;
+  margin: auto;
+  padding: 18px 16px 19px;
+  container-type: inline-size;
+}
+
+.astra button, .astra a { cursor: pointer; }
+.astra button:disabled { opacity: .5; cursor: default; }
+.astra button:focus-visible, .astra a:focus-visible { outline-offset: 3px; }
+.astra a:hover, .astra-tour:hover { color: var(--blue); }
+.astra-mono { font: 400 12px/1.3 var(--mono); letter-spacing: .085em; }
+.astra-brand, .astra-brand > div, .astra-search, .astra-nav, .astra-nav > div,
+.astra-info > div:not(.astra-copy), .astra-foot, .astra-tiles small {
+  display: flex;
+  align-items: center;
+}
+.astra-brand, .astra-info > div, .astra-tiles small { justify-content: space-between; }
+.astra-brand { margin: 0 4px 11px; height: 21px; }
+.astra-brand > div { gap: 8px; font-size: 11px; font-weight: 600; }
+.astra-brand strong { font: 600 17px/1 "Inter Variable", sans-serif; letter-spacing: -.06em; }
+.astra-brand span, .astra-heading p span { color: var(--blue); }
+.astra b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100px;
+  padding: 5px 8px;
+  background: var(--ink);
+  color: white;
+  font: 600 9px/1 var(--mono);
+  letter-spacing: .08em;
+}
+.astra-mark {
+  flex: none;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  aspect-ratio: 1;
+  border-radius: 26%;
+  background: white;
+  box-shadow: 0 3px 10px #251d431a;
+  vertical-align: middle;
+}
+.astra-mark::before, .astra-mark::after {
+  content: "";
+  width: 66%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 38%, #b8dcff, #4979ff 38%, #6041e9 73%);
+}
+.astra-mark::after {
+  position: absolute;
+  width: 43%;
+  border-radius: 0;
+  background: white;
+  clip-path: polygon(50% 0,56% 26%,63% 37%,74% 44%,100% 50%,74% 56%,63% 63%,56% 74%,50% 100%,44% 74%,37% 63%,26% 56%,0 50%,26% 44%,37% 37%,44% 26%);
+}
+.astra-search, .astra-nav {
+  height: 42px;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 30px;
+  background: #fdfcff;
+  box-shadow: var(--shadow);
+}
+.astra-search button:first-child, .astra-search button:last-child, .astra-open {
+  background: var(--ink);
+  color: white;
+  font-weight: 550;
+  font-size: 13px;
+  border-radius: 22px;
+  padding: 0 12px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background .2s;
+}
+.astra-search button:hover, .astra a.astra-open:hover { background: var(--blue); color: white; }
+.astra-search small { font: 400 9px var(--mono); }
+.astra-search > svg { margin: 0 -2px 0 2px; color: #7d7c83; width: 15px; }
+.astra-search svg { stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; }
+.astra-search input { flex: 1; min-width: 0; outline: none; font-size: 13px; }
+.astra-search:has(input:focus) { box-shadow: 0 0 0 2px var(--blue), var(--shadow); }
+.astra-search button:nth-last-child(2) {
+  padding: 4px 7px;
+  border: 1px solid #e6e5eb;
+  border-radius: 4px;
+  font: 9px/1 var(--mono);
+  color: #7a797f;
+}
+.astra-search button:last-child { width: 30px; padding: 6px; }
+.astra-nav { margin-top: auto; height: 43px; position: relative; }
+.astra-nav > div { position: relative; overflow: auto; scrollbar-width: none; }
+.astra-nav button {
+  position: relative;
+  flex: none;
+  font-size: 13px;
+  letter-spacing: -.03em;
+  border-radius: 23px;
+  padding: 7px 10px;
+}
+.astra-nav button:hover { background: #eeedf3; }
+.astra-nav i { position: absolute; inset: 0; background: var(--ink); border-radius: inherit; }
+.astra-nav button[aria-pressed="true"] { color: white; font-weight: 550; }
+.astra-nav button span { position: relative; }
+.astra-nav output { margin: 0 10px 0 auto; white-space: nowrap; font: 13px var(--mono); }
+.astra-nav output::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  background: var(--blue);
+  border-radius: 50%;
+  vertical-align: 2px;
+}
+
+/* 720×900 是参考片的半分辨率。宽屏只增加卡间距，不拉伸封面。 */
+.astra-main { display: grid; flex: 1; }
+.astra-view { grid-area: 1 / 1; min-width: 0; position: relative; }
+.astra-heading { padding-top: 22px; }
+.astra-heading p { margin-left: 4px; color: #75747b; }
+.astra-heading h1 {
+  line-height: 1;
+  letter-spacing: -.075em;
+  font-size: 66px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+.astra-heading strong { font-weight: 565; }
+.astra-heading h1 span { display: block; margin-top: 11px; color: var(--grey); letter-spacing: -.085em; }
+.astra-heading .astra-mark { width: 59px; margin: 0 14px 9px 1px; }
+button.astra-mark:hover::after, button.astra-mark:focus-visible::after {
+  mask: none;
+  clip-path: polygon(25% 9%, 93% 50%, 25% 91%);
+}
+.astra-stage { position: absolute; inset: 255px 0 auto; height: 432px; }
+.astra-rail {
+  --step: calc(143px + (100cqw - 688px) * .145);
+  --angle: 68deg;
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  user-select: none;
+}
+.astra-card {
+  position: absolute;
+  top: 5px;
+  left: calc(32px + (100cqw - 688px) * .2);
+  width: 212px;
+  height: 388px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  padding: 11px;
+  border-radius: 16px;
+  box-shadow: 0 11px 22px #29243b19;
+  transition: transform .37s cubic-bezier(.26,.76,.22,1), opacity .22s, box-shadow .2s;
+}
+.astra-card[aria-hidden="true"] { pointer-events: none; }
+.astra-card:hover { box-shadow: 0 14px 28px #2217402b; }
+.astra-cover { position: relative; display: block; isolation: isolate; overflow: hidden; border-radius: 9px; }
+.astra-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #16122912;
+  pointer-events: none;
+}
+.astra-cover i {
+  position: absolute;
+  inset: -1px;
+  background: url(/previews/tall.webp) 0 0 / 500% 400%;
+  transition: transform .42s;
+}
+.astra-card .astra-cover { width: 100%; height: 231px; }
+.astra-card .astra-cover small {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 3px 7px;
+  font: 550 8px/1.2 var(--mono);
+  border-radius: 4px;
+  background: #0c0b1188;
+  color: white;
+}
+.astra-card > strong { font-size: 17px; margin: 13px 3px 2px; line-height: 1.25; font-weight: 630; }
+.astra-card > span:nth-child(3) { margin-left: 3px; font-size: 12px; color: #94939b; }
+.astra-foot { margin: auto 3px 3px; gap: 32px; color: #777; font: 11px var(--mono); width: calc(100% - 6px); }
+.astra-foot small {
+  font-size: 8px;
+  margin-left: auto;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  padding: 3px 8px;
+  border: 1px solid #e2e1e4;
+  border-radius: 4px;
+}
+.astra-card:hover i, .astra-tiles button:hover i { transform: scale(1.08); }
+.astra-card[data-active="true"] i:not([data-id="27"]) { animation: astra-zoom 6s ease-in-out infinite alternate; }
+.astra-cover i[data-id="27"] { animation: astra-write 3.8s infinite; }
+.astra-info {
+  position: absolute;
+  z-index: 21;
+  top: 0;
+  right: 6px;
+  width: clamp(227px, 30%, 305px);
+  height: 347px;
+  padding: 18px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 13px 36px #29243b15;
+  display: flex;
+  flex-direction: column;
+}
+.astra-info .astra-mono { font-size: 10px; color: #747378; }
+.astra-copy { margin-top: 18px; animation: astra-copy .23s ease-out; }
+.astra-copy small { font: 11px var(--mono); color: var(--blue); letter-spacing: 0; }
+.astra-copy h2 { margin: 3px 0 12px; font-size: 22px; font-weight: 600; letter-spacing: -.055em; line-height: 1.12; }
+.astra-copy p { font-size: 14px; color: #49484b; }
+.astra-url {
+  border-top: 1px solid #e8e7eb;
+  padding: 10px 0 18px;
+  margin-top: auto;
+  font: 10px/1.35 var(--mono);
+  color: #79787c;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.astra-url strong { color: var(--ink); font-weight: 500; display: block; }
+.astra-open { height: 28px; }
+.astra-info b { font-size: 8px; }
+.astra-tour { position: absolute; bottom: 26px; left: 4px; font-size: 11px; color: #74737b; }
+.astra-tour:hover span { color: var(--blue); }
+
+/* 全览 */
+.astra-grid .astra-heading { padding-top: 17px; }
+.astra-grid h1 { font-size: 41px; margin-top: 4px; }
+.astra-grid h1 span { display: inline; letter-spacing: -.065em; }
+.astra-grid .astra-mark { width: 37px; margin: 0 10px 6px 1px; }
+.astra-tiles {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  grid-auto-rows: 147px;
+  gap: 6px 7px;
+  margin-top: 16px;
+  min-height: 606px;
+  align-content: start;
+}
+.astra-tiles > button {
+  text-align: left;
+  padding: 5px 5px 8px;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  box-shadow: var(--shadow);
+  border-radius: 10px;
+  animation: astra-rise .31s both;
+}
+.astra-tiles p { margin: auto; grid-column: 1 / -1; }
+.astra-tiles p button { color: var(--blue); }
+.astra-tiles .astra-cover { width: 100%; flex: 1; border-radius: 6px; }
+.astra-tiles i, .astra-preview .astra-cover i { background-image: url(/previews/wide.webp); }
+.astra-tiles strong {
+  display: block;
+  font-size: 11.3px;
+  font-weight: 550;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 5px;
+  padding: 0 3px;
+}
+.astra-tiles button:nth-child(11) strong { font-size: 10.3px; }
+.astra-tiles small { width: 100%; padding: 0 3px; font: 8.4px/1.45 var(--mono); color: #777; letter-spacing: 0; }
+.astra-pipeline {
+  display: block;
+  width: fit-content;
+  background: var(--ink);
+  color: white;
+  padding: 8px 20px;
+  margin: 4px auto 3px;
+  box-shadow: 0 8px 22px #15132924;
+  border-radius: 24px;
+  animation: astra-rise .4s .74s both;
+}
+.astra-pipeline span { color: #96b4ff; }
+.astra a.astra-pipeline:hover { background: #21212a; color: white; }
+@keyframes astra-copy { from { opacity: .2; transform: translateY(5px); } }
+@keyframes astra-rise { from { opacity: 0; transform: translateY(20px) scale(.96); } }
+@keyframes astra-zoom { to { transform: scale(1.06); } }
+@keyframes astra-write {
+  0% { clip-path: inset(0 100% 0 0); }
+  75%, 100% { clip-path: inset(0); }
+}
+
+@container (min-width: 930px) {
+  .astra-rail { --angle: 54deg; }
+  .astra-info { padding: 24px; }
+  .astra-copy p { font-size: 16px; }
+  .astra-copy h2 { font-size: 26px; }
+  .astra-tiles button strong, .astra-tiles button:nth-child(11) strong { font-size: 13px; }
+  .astra-tiles small { font-size: 10px; }
+  .astra-tiles i { transform: scaleY(1.35); }
+  .astra-tiles button:hover i { transform: scale(1.05,1.42); }
+  .astra-tiles { column-gap: 10px; }
+}
+
+@media (max-width: 679px) {
+  .astra { min-height: 0; height: 100dvh; padding: 14px 12px 12px; }
+  .astra-brand { font-size: 10px; letter-spacing: .025em; margin: 0 2px 9px; }
+  .astra-brand > div { gap: 5px; }
+  .astra-brand strong { font-size: 14px; }
+  .astra-brand b { font-size: 7px; padding: 5px 6px; }
+  .astra-brand .astra-mark { width: 17px; }
+  .astra-brand span, .astra-search button:nth-last-child(2) { display: none; }
+  .astra-search { gap: 6px; }
+  .astra-search button:first-child { font-size: 12px; padding: 0 10px; }
+  .astra-search input { font-size: 16px; }
+  .astra-search input::placeholder { font-size: 12px; }
+  .astra-main {
+    grid-template-columns: minmax(0,1fr);
+    overflow: hidden auto;
+    min-height: 0;
+    margin-inline: -12px;
+    padding-inline: 12px;
+    scrollbar-width: thin;
+  }
+  .astra-heading { padding-top: 20px; }
+  .astra-heading h1 { font-size: clamp(42px,12.6vw,56px); }
+  .astra-heading h1 span { margin-top: 6px; }
+  .astra-heading .astra-mark { width: .87em; margin: 0 10px 6px 2px; }
+  .astra-heading p { font-size: 10px; }
+  .astra-deck { display: flex; flex-direction: column; }
+  .astra-stage { position: relative; inset: auto; height: auto; margin: auto 0; }
+  .astra-rail {
+    --step: 143px;
+    position: relative;
+    height: 455px;
+    margin: 14px 0 6px;
+    zoom: .78;
+  }
+  .astra-card { left: 22px; }
+  .astra-info {
+    width: 100%;
+    position: relative;
+    right: 0;
+    height: auto;
+    padding: 14px 16px;
+    border-radius: 14px;
+  }
+  .astra-info .astra-mono a, .astra-info b, .astra-info .astra-url { display: none; }
+  .astra-info .astra-mono { position: absolute; top: 15px; right: 16px; }
+  .astra-copy { margin: 0; }
+  .astra-copy h2 { margin: 3px 0 7px; font-size: 19px; }
+  .astra-copy p { margin-right: 74px; min-height: 35px; font-size: 13px; }
+  .astra-open { position: absolute; bottom: 17px; right: 14px; }
+  .astra-tour { position: static; padding: 15px 4px; text-align: left; }
+  .astra-nav { flex: none; gap: 3px; }
+  .astra-nav button { padding: 7px 10px; }
+  .astra-nav output { font-size: 10px; margin-right: 4px; }
+  .astra-nav > div { mask-image: linear-gradient(to right, black 95%, transparent); }
+  .astra-grid h1 { font-size: clamp(24px,7.4vw,38px); }
+  .astra-grid .astra-mark { margin-right: 6px; }
+  .astra-tiles { grid-template-columns: repeat(auto-fit, minmax(min(44%,160px),1fr)); gap: 8px; grid-auto-rows: 175px; min-height: 0; }
+  .astra-tiles button strong, .astra-tiles button:nth-child(11) strong { font-size: 12px; }
+  .astra-tiles small { font-size: 10px; }
+  .astra-pipeline { margin: 12px auto; font-size: clamp(10px,3.1vw,14px); padding: 10px; }
+}
+@media (max-width: 679px) and (max-height: 780px) {
+  .astra-rail { zoom: .65; }
+  .astra-heading { padding-top: 14px; }
+  .astra-deck .astra-heading h1 { font-size: 41px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .astra *, .astra *::after { transition: none !important; animation: none !important; }
+}

@@ -39,6 +39,11 @@ export function Shell() {
 
   return (
     <>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.1/wght.css" />
+      {[400, 600, 700].map((weight) => (
+        <link key={weight} rel="stylesheet" href={`https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.3.1/latin-${weight}.css`} />
+      ))}
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/departure-mono@5.2.2/latin-400.css" />
       <a className="skip-link" href="#studio-main">
         跳到主内容
       </a>
@@ -50,7 +55,7 @@ export function Shell() {
             </h1>
             <p className="text-sm text-muted">{routeMeta[route].title}</p>
           </div>
-          <p className="hidden text-xs text-muted sm:block">本地推演 · 不需要接口密钥</p>
+          <a href="#" className="text-sm text-link">← Astra 6.3</a>
         </div>
         <form
           className="mx-auto max-w-6xl px-4 pb-4"

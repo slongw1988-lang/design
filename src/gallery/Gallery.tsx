@@ -11,10 +11,13 @@ type View = "deck" | "grid" | "preview";
 const tabs = Object.keys(categories) as Category[];
 const cues = [0, 840, 1280, 1730, 2170, 6830, 7550, 7970, 8410, 8880, 9380, 9900, 10380, 10810, 11260, 11700, 12140, 12590, 13030, 13470];
 
-/** 保持 720×900 参考画板的比例；短屏与手机允许纵向滚动，避免无限缩小字号。 */
-function boardScale() {
-  if (window.innerWidth < 680) return 1;
-  return Math.max(0.82, Math.min(window.innerWidth / 720, window.innerHeight / 900, 2));
+/** 按高度缩放画板；横屏在可用宽度足够时重新分配卡位，手机保持独立滚动布局。 */
+function boardLayout() {
+  const { innerWidth: width, innerHeight: height } = window;
+  const wide = width >= 864 && width / height >= 1.2;
+  const minimum = wide ? 0.8 : 0.82;
+  const zoom = width < 680 ? 1 : Math.max(minimum, Math.min(width / 720, height / 900, 2));
+  return { zoom, wide };
 }
 
 /** 星芒标志也作为演示入口；播放过程使用与手动操作相同的界面。 */
@@ -40,7 +43,7 @@ export function Gallery() {
   const [browsing, setBrowsing] = useState(false);
   const [query, setQuery] = useState("");
   const [tour, setTour] = useState(false);
-  const [scale, setScale] = useState(boardScale);
+  const [{ zoom, wide }, setLayout] = useState(boardLayout);
   const previous = useRef<View>("deck");
   const search = useRef<HTMLInputElement>(null);
   const navigation = useRef<HTMLDivElement>(null);
@@ -54,7 +57,7 @@ export function Gallery() {
   useEffect(() => {
     document.title = "Astra 6.3 design studio · 设计工坊";
     document.documentElement.lang = "en";
-    const resize = () => setScale(boardScale());
+    const resize = () => setLayout(boardLayout());
     window.addEventListener("resize", resize);
     return () => {
       document.documentElement.lang = "zh-CN";
@@ -145,7 +148,7 @@ export function Gallery() {
 
   return (
     <div className="astra-page" onPointerDownCapture={() => setTour(false)} onWheelCapture={() => setTour(false)}>
-      <div className="astra" style={{ zoom: scale }} lang="en">
+      <div className="astra" style={{ zoom }} data-wide={wide} lang="en">
         <header>
           <div className="astra-brand astra-mono">
             <a href="#/studio" aria-label="进入设计工坊" title="进入设计工坊">DESIGN STUDIO / 021—040</a>
@@ -203,7 +206,7 @@ export function Gallery() {
                     </>
                   ) : (
                     <>
-                      <Deck item={item} select={select} open={open} />
+                      <Deck item={item} select={select} open={open} wide={wide} />
                       <button className="astra-tour astra-mono" onClick={play} title="播放交互演示 (Space)">
                         BROWSE · INSTALL · PROMPT · SHIP <span>▷</span>
                       </button>

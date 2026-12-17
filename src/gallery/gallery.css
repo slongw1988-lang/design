@@ -139,7 +139,7 @@
   vertical-align: 2px;
 }
 
-/* 720×900 是参考片的半分辨率。宽屏只增加卡间距，不拉伸封面。 */
+/* 720×900 是参考片的半分辨率。 */
 .astra-main { display: grid; flex: 1; }
 .astra-view { grid-area: 1 / 1; min-width: 0; position: relative; }
 .astra-heading { padding-top: 22px; }
@@ -328,9 +328,147 @@ button.astra-mark:hover::after, button.astra-mark:focus-visible::after {
   .astra-copy h2 { font-size: 26px; }
   .astra-tiles button strong, .astra-tiles button:nth-child(11) strong { font-size: 13px; }
   .astra-tiles small { font-size: 10px; }
-  .astra-tiles i { transform: scaleY(1.35); }
-  .astra-tiles button:hover i { transform: scale(1.05,1.42); }
   .astra-tiles { column-gap: 10px; }
+}
+
+/* 图集的每个分区按原始像素比例居中裁切，避免把文字和图形横向撑宽。 */
+.astra-cover { container-type: size; }
+.astra-cover i {
+  --ratio: calc(240 / 200);
+  inset: -100%;
+  margin: auto;
+  width: calc(max(100cqw, 100cqh * var(--ratio)) + 1px);
+  height: calc(max(100cqh, 100cqw / var(--ratio)) + 1px);
+}
+.astra-card .astra-cover i { --ratio: calc(376 / 456); }
+
+/* 在归一化的 900px 画板高度下，按实际可用宽度为横屏分栏。 */
+.astra[data-wide="true"] {
+  container-name: wide;
+  width: 92%;
+  max-width: 1880px;
+  padding-inline: 0;
+}
+@container wide (min-width: 0px) {
+  .astra-deck .astra-heading { padding-top: 32px; }
+  .astra-deck h1 { font-size: clamp(62px, 5.2cqw, 80px); }
+  .astra-deck h1 span { display: inline; letter-spacing: -.075em; }
+  .astra-deck .astra-mark { width: .89em; margin-bottom: .13em; }
+  .astra-stage {
+    --details: clamp(290px, 27cqw, 460px);
+    --gap: 2.6cqw;
+    top: 172px;
+    height: 502px;
+    display: grid;
+    grid-template-columns: 1fr var(--details);
+    gap: var(--gap);
+  }
+  .astra-rail {
+    position: relative;
+    --card: clamp(264px, 23.5cqw, 374px);
+    --step: calc((100cqw - var(--details) - var(--gap) - var(--card)) / 4);
+    --half-diff: calc((var(--card) - var(--step)) / 2);
+    --angle: atan2(var(--card), var(--step));
+  }
+  .astra-card {
+    top: 0;
+    left: 0;
+    width: var(--card);
+    height: 100%;
+    padding: 15px;
+    border-radius: 22px;
+  }
+  .astra-card .astra-cover { height: 328px; border-radius: 13px; }
+  .astra-card .astra-cover small { font-size: 10px; left: 10px; bottom: 10px; padding: 5px 8px; }
+  .astra-card > strong { font-size: clamp(21px, 1.68cqw, 26px); margin: 15px 4px 3px; }
+  .astra-card > span:nth-child(3) { font-size: 15px; }
+  .astra-foot { font-size: 14px; }
+  .astra-foot b, .astra-foot small { font-size: 11px; padding: 6px 10px; }
+  .astra-info {
+    position: relative;
+    right: auto;
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    padding: clamp(24px, 2.05cqw, 35px);
+  }
+  .astra-info .astra-mono { font-size: 12px; }
+  .astra-copy { margin-top: 40px; }
+  .astra-copy small { font-size: 14px; }
+  .astra-copy h2 { font-size: clamp(30px, 2.5cqw, 40px); margin: 8px 0 16px; }
+  .astra-copy p { font-size: clamp(17px, 1.35cqw, 21px); line-height: 1.45; }
+  .astra-info .astra-url { padding: 16px 0 24px; font-size: 13px; }
+  .astra-info b { font-size: 10px; padding: 6px 10px; }
+  .astra-info .astra-open { font-size: 16px; height: 38px; padding-inline: 17px; }
+  .astra-tour { bottom: 22px; font-size: 12px; }
+  .astra-nav button { padding-inline: 18px; font-size: 16px; }
+  .astra-nav output, .astra-search input { font-size: 16px; }
+  .astra-search button:first-child { height: 32px; font-size: 14px; }
+
+  /* 在横屏中把终端移到参数下方，留出足够的高度展示完整地图。 */
+  .astra-preview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    grid-template-rows: 46px 1fr 220px 80px;
+    column-gap: 2cqw;
+  }
+  .astra-editor { display: contents; }
+  .astra-skill, .astra-stats { grid-column: 1 / -1; }
+  .astra-movie { grid-row: 2 / 4; margin-bottom: 14px; padding: 10px 10px 14px; }
+  .astra-movie .astra-frame { font-size: 11px; }
+  .astra-movie .astra-timeline, .astra-movie .astra-timeline span { font-size: 10px; }
+  .astra-map > span { inset: 10% 0; }
+  .astra-map small:last-child { bottom: 10%; }
+  .astra-params { padding: 0 6px; }
+  .astra-params p { font-size: 16px; margin-top: 10px; }
+  .astra-params .astra-url { padding-bottom: 4px; font-size: 12px; }
+  .astra-params .astra-url strong { display: inline; }
+  .astra-controls label { font-size: 12px; }
+  .astra-cli { padding: 18px; }
+  .astra-cli p { font-size: clamp(14px, 1.17cqw, 18px); }
+
+  .astra-grid { display: grid; grid-template-rows: auto 1fr auto; }
+  .astra-grid .astra-heading { padding: 12px 0; }
+  .astra-grid h1 { margin-top: 2px; }
+  .astra-tiles {
+    margin-top: 0;
+    grid-template-rows: repeat(4, minmax(0,1fr));
+    min-height: 0;
+    gap: 11px clamp(11px, 1cqw, 18px);
+  }
+  .astra-tiles > button { min-width: 0; padding: 7px 7px 8px; border-radius: 13px; }
+  .astra-tiles .astra-cover { border-radius: 8px; }
+  .astra-pipeline { margin: 9px auto; }
+}
+
+/* 横向空间足够时让图片和信息并排，避免超宽封面只剩一条中心切片。 */
+@container wide (min-width: 1200px) {
+  .astra-tiles > button {
+    display: grid;
+    grid-template-columns: minmax(0, 51%) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: clamp(8px, .85cqw, 16px);
+    padding: 9px;
+    text-align: left;
+  }
+  .astra-tiles .astra-cover { grid-row: 1 / 3; height: 100%; }
+  .astra-tiles button strong, .astra-tiles button:nth-child(11) strong {
+    align-self: start;
+    padding: 0;
+    font-size: clamp(14px, 1.14cqw, 20px);
+    font-weight: 600;
+    letter-spacing: -.045em;
+    white-space: normal;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .astra-tiles small {
+    display: grid;
+    gap: 7px;
+    padding: 0 0 4px;
+    font-size: clamp(10px, .84cqw, 13px);
+  }
+  .astra-tiles small span { color: var(--ink); }
 }
 
 @media (max-width: 679px) {

@@ -3,28 +3,36 @@ import { artwork, catalog, type Project } from "./catalog";
 
 type DeckProps = {
   item: Project;
+  wide: boolean;
   select: (index: number) => void;
   open: (item: Project) => void;
 };
 
-/** 以封面中心为原点，根据景深递减卡片间距。宽屏和手机仅改变间距与首卡位置。 */
-function position(offset: number): CSSProperties {
+/** 宽屏始终排满主卡和四个侧卡位；到列表末端时把空位依次让给左侧。 */
+function sideSlots(index: number) {
+  const before = Math.min(index, Math.max(1, index + 5 - catalog.length));
+  return { before, after: 4 - before };
+}
+
+/** 宽屏以侧卡槽宽排布并补偿主卡半宽差，窄屏沿用参考片的非等距透视。 */
+function position(offset: number, before: number, wide: boolean, hidden: boolean): CSSProperties {
   const depth = Math.abs(offset);
   const steps = [0, 1, 1.52, 2.04, 2.47, 2.84, 3.15, 3.42, 3.65];
-  const distance = Math.sign(offset) * (steps[depth] ?? 3.9);
-  const y = offset <= 0 ? 0 : 28 + 12 * (depth - 1);
-  const scale = depth ? 0.91 * 0.932 ** (depth - 1) : 1;
   const angle = Math.sign(offset);
+  const distance = wide ? before + offset : angle * (steps[depth] ?? 3.9);
+  const y = wide ? depth * 12 : offset <= 0 ? 0 : 28 + 12 * (depth - 1);
+  const scale = depth ? 0.91 * 0.932 ** (depth - 1) : 1;
   return {
     zIndex: 20 - depth,
-    opacity: offset < -1 || depth > 8 ? 0 : offset < 0 ? 0.57 : depth === 8 ? 0.16 : 1,
-    transform: `translateX(calc(var(--step) * ${distance})) translateY(${y}px) perspective(22000px) rotateY(calc(var(--angle) * ${angle})) skewY(${angle * 6}deg) scale(${scale})`,
+    opacity: wide ? Number(!hidden) : offset < -1 || depth > 8 ? 0 : offset < 0 ? 0.57 : depth === 8 ? 0.16 : 1,
+    transform: `translateX(calc(var(--step) * ${distance} + var(--half-diff, 0px) * ${angle})) translateY(${y}px) perspective(22000px) rotateY(calc(var(--angle) * ${angle})) skewY(${angle * (wide ? 4 : 6)}deg) scale(${scale})`,
   };
 }
 
 /** 支持指针拖动、触摸滑动、滚轮、卡片点选及键盘操作。 */
-export function Deck({ item, select, open }: DeckProps) {
+export function Deck({ item, wide, select, open }: DeckProps) {
   const gesture = useRef({ start: 0, moved: false, last: 0 });
+  const { before, after } = wide ? sideSlots(item.index) : { before: 1, after: 7 };
   return (
     <div className="astra-stage">
       <div className="astra-rail" aria-label="项目卡片栈"
@@ -48,10 +56,11 @@ export function Deck({ item, select, open }: DeckProps) {
       >
         {catalog.map((project) => {
           const offset = project.index - item.index;
+          const hidden = offset < -before || offset > after;
           return (
-            <button className="astra-card" key={project.id} style={position(offset)}
+            <button className="astra-card" key={project.id} style={position(offset, before, wide, hidden)}
               data-active={!offset} aria-label={`${offset ? "选择" : "展开"} ${project.name}`}
-              aria-hidden={offset < -1 || offset > 7} tabIndex={offset ? -1 : 0}
+              aria-hidden={hidden} tabIndex={offset ? -1 : 0}
               onClick={(event) => {
                 if (event.detail && gesture.current.moved) return;
                 if (offset) select(project.index);

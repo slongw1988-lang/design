@@ -80,3 +80,42 @@ test("星芒演示打开地图并收束到 20 张卡片", async ({ page }) => {
   await expect(page.locator(".astra-tiles > button")).toHaveCount(20);
   await expect(page.locator(".astra-nav output")).toHaveText("40 / 40");
 });
+
+/** 在同一浏览器窗口连续缩放，核对首尾两组卡片、详情、网格和分轨是否完整可见。 */
+test("宽屏卡位随可用尺寸重排，切回竖屏恢复原布局", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const [width, height] of [[1280, 720], [1440, 900], [1920, 1080], [2560, 1080], [3440, 1440]]) {
+    await page.setViewportSize({ width, height });
+    await expect(page.locator(".astra")).toHaveAttribute("data-wide", "true");
+    for (const title of ["Kokonut UI", "StyleSeed"]) {
+      if (title === "StyleSeed") {
+        await page.getByRole("button", { name: "Ship", exact: true }).click();
+        await page.getByLabel("选择 StyleSeed").click();
+      }
+      await expect(page.getByLabel(`展开 ${title}`)).toBeInViewport();
+      const cards = await page.locator(".astra-card[aria-hidden=false], .astra-info").evaluateAll((nodes) =>
+        nodes.map((node) => node.getBoundingClientRect().toJSON()),
+      );
+      expect(cards).toHaveLength(6);
+      expect(cards[0].left).toBeGreaterThanOrEqual(0);
+      for (const [i, card] of cards.entries()) {
+        if (i) expect(card.left).toBeGreaterThan(cards[i - 1].right);
+        expect(card.bottom).toBeLessThan(height * .9);
+      }
+      expect(cards[5].right).toBeLessThanOrEqual(width);
+    }
+    await page.getByLabel("切换卡片栈和总览").click();
+    await expect(page.locator(".astra-tiles > button")).toHaveCount(20);
+    await expect(page.locator(".astra-tiles > button").last()).toBeInViewport({ ratio: 1 });
+    await page.getByRole("button", { name: /Map3D/ }).click();
+    await page.getByLabel("时间线帧").fill("123");
+    await expect(page.locator(".astra-movie")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator(".astra-nav")).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "UI", exact: true }).click();
+  }
+  await page.setViewportSize({ width: 720, height: 900 });
+  await expect(page.locator(".astra")).toHaveAttribute("data-wide", "false");
+  await expect(page.locator(".astra-card[data-active=true]")).toHaveCSS("width", "212px");
+});
